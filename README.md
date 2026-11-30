@@ -21,7 +21,7 @@ Have fun, go nuts! =)
 
 To build it, simply run this:
 ```bash
-docker build -t cpl-sidecar:20261029 .
+docker build -t cpl-sidecar:20261129 .
 ```
 
 ## Usage
@@ -102,11 +102,11 @@ else:
 Arguments passed to the image go straight to `cpl` instead of starting the sidecar:
 
 ```bash
-docker run --rm cpl-sidecar:20261029 help link
+docker run --rm cpl-sidecar:20261129 help link
 ```
 
 ```bash
-docker run --rm -v "$PWD:/work" cpl-sidecar:20261029 link /work/loader.spec /work/capability.x64.dll /work/out.bin
+docker run --rm -v "$PWD:/work" cpl-sidecar:20261129 link /work/loader.spec /work/capability.x64.dll /work/out.bin
 ```
 
 ## Configuration
@@ -125,7 +125,7 @@ In case you want to avoid port publishing:
 
 ```bash
 docker run -d --network host -e CPL_BIND=127.0.0.1 --name cpl \
-  -v "$PWD/work:/work" cpl-sidecar:20261029
+  -v "$PWD/work:/work" cpl-sidecar:20261129
 ```
 
 With `CPL_BIND=127.0.0.1`, socat listens only on the host loopback, so the sidecar is not exposed
